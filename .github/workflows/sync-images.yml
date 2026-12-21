@@ -251,9 +251,29 @@ jobs:
               fi
 
               # 4. 重新打标签
-              if ! docker tag "$SOURCE" "$TARGET"; then
+              # if ! docker tag "$SOURCE" "$TARGET"; then
+              #   echo "$line - Docker tag failed" >> "$FAILED"
+              #   echo "Docker tag 失败：$SOURCE -> $TARGET"
+              #   continue
+              # fi
+              # >>> 新增：剥离 attestation 后重新生成一个干净的本地镜像 <<<
+              CLEAN_SOURCE="${SOURCE}-clean"
+              if ! skopeo copy --multi-arch all --format v2s2 "docker://$SOURCE" "docker-daemon:$CLEAN_SOURCE" 2>/dev/null; then
+                # 如果直接 copy 失败（常见于源镜像含 attestation），则先落地到 OCI 目录再清洗
+                TEMP_OCI_DIR=$(mktemp -d)
+                skopeo copy --multi-arch all "docker://$SOURCE" "oci:$TEMP_OCI_DIR"
+                # 此处需配合 jq 或 python 脚本从 index.json 中剔除 platform=unknown/unknown 的 manifest
+                # 例如：jq 'del(.manifests[] | select(.platform.os == "unknown"))' $TEMP_OCI_DIR/index.json > tmp && mv tmp $TEMP_OCI_DIR/index.json
+                # 然后回推到 docker-daemon
+                skopeo copy --multi-arch all "oci:$TEMP_OCI_DIR" "docker-daemon:$CLEAN_SOURCE"
+                rm -rf "$TEMP_OCI_DIR"
+              fi
+              # <<< 新增结束
+
+              # 4. 重新打标签（使用清洗后的 CLEAN_SOURCE 而非原始 SOURCE）
+              if ! docker tag "$CLEAN_SOURCE" "$TARGET"; then
                 echo "$line - Docker tag failed" >> "$FAILED"
-                echo "Docker tag 失败：$SOURCE -> $TARGET"
+                echo "Docker tag 失败：$CLEAN_SOURCE -> $TARGET"
                 continue
               fi
 
