@@ -11,4 +11,3 @@ portainer/portainer-ee:latest
 gitea/gitea:latest-rootless
 linuxserver/qbittorrent:latest
 rustdesk/rustdesk-server:latest 
-homeassistant/home-assistant:stable
