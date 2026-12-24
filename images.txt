@@ -1,6 +1,5 @@
 garethgeorge/backrest:latest
 dr34m/tao-sync:latest
-joeanamier/tiktok-downloader:latest
 openlistteam/openlist:latest
 rustfs/rustfs:latest
 syncthing/syncthing:latest
