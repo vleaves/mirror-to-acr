@@ -1,4 +1,5 @@
 {
+  "amtoaer/bili-sync-rs:latest": "sha256:5e67e4f1752b3ce3c65e6023caa93bbe41c81a6c0b6196100b02d67f36f67353",
   "dr34m/tao-sync:latest": "sha256:a8a32caa717dbbbd3a7f14e8f0b188cfbc5b53d6f17b50f4c5c6ca6554034627",
   "garethgeorge/backrest:latest": "sha256:6336dc6ec7d0daf4a2256235b1191e548d2d4d93bbd038e92fbb912822a37e5d",
   "gitea/gitea:latest-rootless": "sha256:90653821ae0010ec43d8cc186521dc4a967f24c48b28cece3200468e5409da06",
