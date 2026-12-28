@@ -5,7 +5,7 @@
   "gitea/gitea:latest-rootless": "sha256:90653821ae0010ec43d8cc186521dc4a967f24c48b28cece3200468e5409da06",
   "homeassistant/home-assistant:latest": "sha256:6785d1eca68747a524c156faae1b139ed415c07357386ae6fe17291986e59e82",
   "joeanamier/tiktok-downloader:latest": "sha256:40ed4c5e34378a360cd334fd5271a7be25213d12ae9aa708fd9a597e49022e79",
-  "linuxserver/qbittorrent:latest": "sha256:af8cc154ff9011302b023e3e9b62366e6c5abaadacb9cbb18b8c346a2802835e",
+  "linuxserver/qbittorrent:latest": "sha256:5f60c84225b8798b5e5d80773b5f9788858062ae925984be76718bea912f32a7",
   "openlistteam/openlist:latest": "sha256:a014c4d7c9ea4960a57eb22d0541c1753d141016846e8e0f67f3547d573d4547",
   "portainer/portainer-ee:latest": "sha256:c4cc8751a345ed60c9f3ffefae508dbd25d694acff06e923e49c90899dcb9331",
   "rustdesk/rustdesk-server:latest": "sha256:8ecdab65deb7c84652a626380e31d11a8f1fbafd97916d57f95c20628f943c00",
